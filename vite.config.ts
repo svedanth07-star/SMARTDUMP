@@ -235,6 +235,10 @@ export default defineConfig({
     ],
     fs: {
       strict: true,
+      allow: [
+        path.resolve(import.meta.dirname),
+        path.resolve(import.meta.dirname, "..", "SMARTDUMP", "frontend"),
+      ],
       deny: ["**/.*"],
     },
   },
