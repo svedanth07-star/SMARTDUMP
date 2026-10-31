@@ -9,6 +9,15 @@ import { submitReport } from "../services/reportService";
 const MAX_FILE_SIZE = 8 * 1024 * 1024;
 const ACCEPTED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
+function fileToDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
 export default function ReportPage() {
   const navigate = useNavigate();
   const [image, setImage] = useState(null);
@@ -102,7 +111,8 @@ export default function ReportPage() {
 
     setSubmitting(true);
     try {
-      const report = await submitReport({ image, coordinates, description: description.trim(), category, severity });
+      const imageDataUrl = await fileToDataUrl(image);
+      const report = await submitReport({ image, imageDataUrl, coordinates, description: description.trim(), category, severity });
       navigate("/confirmation", { state: { report } });
     } catch (error) {
       setSubmissionError(error.message || "Your report could not be submitted. Please try again.");

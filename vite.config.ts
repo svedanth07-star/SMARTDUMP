@@ -5,6 +5,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { defineConfig, type Plugin, type ViteDevServer } from "vite";
 import { vitePluginManusRuntime } from "vite-plugin-manus-runtime";
+import express from "express";
+import { createWorkflowRouter } from "./server/workflowApi";
 
 // =============================================================================
 // Manus Debug Collector - Vite Plugin
@@ -203,7 +205,19 @@ function vitePluginStorageProxy(): Plugin {
   };
 }
 
-const plugins = [react(), tailwindcss(), jsxLocPlugin(), vitePluginManusRuntime(), vitePluginManusDebugCollector(), vitePluginStorageProxy()];
+function vitePluginWorkflowApi(): Plugin {
+  return {
+    name: "smartdump-workflow-api",
+    configureServer(server: ViteDevServer) {
+      const api = express();
+      api.use(express.json({ limit: "40mb" }));
+      api.use(createWorkflowRouter());
+      server.middlewares.use("/api", api);
+    },
+  };
+}
+
+const plugins = [react(), tailwindcss(), jsxLocPlugin(), vitePluginManusRuntime(), vitePluginManusDebugCollector(), vitePluginStorageProxy(), vitePluginWorkflowApi()];
 
 export default defineConfig({
   plugins,

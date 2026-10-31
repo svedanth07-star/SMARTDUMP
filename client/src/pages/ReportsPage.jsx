@@ -15,11 +15,13 @@ export default function ReportsPage() {
 
   useEffect(() => {
     let active = true;
-    listReports()
+    const loadReports = () => listReports()
       .then((items) => { if (active) setReports(items); })
       .catch(() => { if (active) setError("The mock report list could not be loaded. Please refresh and try again."); })
       .finally(() => { if (active) setLoading(false); });
-    return () => { active = false; };
+    loadReports();
+    const syncTimer = window.setInterval(loadReports, 5000);
+    return () => { active = false; window.clearInterval(syncTimer); };
   }, []);
 
   const filteredReports = useMemo(() => reports.filter((report) => (

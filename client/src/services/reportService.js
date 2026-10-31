@@ -1,36 +1,56 @@
+const API_HEADERS = { "Content-Type": "application/json" };
 import { mockReports } from "../data/mockReports";
 
-let submittedReports = [];
-let reportSequence = 43;
+async function apiRequest(path, options = {}) {
+  const response = await fetch(path, { ...options, headers: { ...API_HEADERS, ...(options.headers ?? {}) } });
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(body.error || "SmartDump workflow API request failed.");
+  return body;
+}
 
-const pause = (milliseconds) =>
-  new Promise((resolve) => window.setTimeout(resolve, milliseconds));
+function toPublicReport(record) {
+  return {
+    ...record.report,
+    authorityAssignment: record.assignment?.verificationStatus === "Verified" ? record.assignment : undefined,
+    workflowStatus: record.report.workflowStatus,
+    assignment: record.assignment,
+    cleanupEvidence: record.report.cleanupEvidence,
+    citizenVerificationStatus: record.report.citizenVerificationStatus,
+  };
+}
 
 export async function listReports() {
-  await pause(350);
-  return [...submittedReports, ...mockReports];
+  let records = await apiRequest("/api/workflow/reports", { headers: { "x-smartdump-role": "citizen", "x-smartdump-actor": "citizen-session" } });
+  if (!records.length) {
+    await apiRequest("/api/workflow/seed", { method: "POST", headers: { "x-smartdump-role": "admin", "x-smartdump-actor": "dev-admin" }, body: JSON.stringify({ reports: mockReports }) });
+    records = await apiRequest("/api/workflow/reports", { headers: { "x-smartdump-role": "citizen", "x-smartdump-actor": "citizen-session" } });
+  }
+  return records.map(toPublicReport);
 }
 
 export async function submitReport(payload) {
-  await pause(1050);
+  const record = await apiRequest("/api/workflow/reports", {
+    method: "POST",
+    headers: { "x-smartdump-role": "citizen", "x-smartdump-actor": "citizen-session" },
+    body: JSON.stringify({ ...payload, originalImage: payload.imageDataUrl ? { name: payload.image?.name ?? "report-image", type: payload.image?.type ?? "image/jpeg", dataUrl: payload.imageDataUrl } : null }),
+  });
+  return toPublicReport(record);
+}
 
-  if (payload.description.toLowerCase().includes("simulate failure")) {
-    throw new Error("The mock service could not submit this report. Please try again.");
+export async function listAuthorityWork() {
+  let records = await apiRequest("/api/workflow/reports", { headers: { "x-smartdump-role": "authority", "x-smartdump-actor": "dev-authority-001" } });
+  if (!records.length) {
+    records = await apiRequest("/api/workflow/seed", { method: "POST", headers: { "x-smartdump-role": "admin", "x-smartdump-actor": "dev-admin" }, body: JSON.stringify({ reports: mockReports }) });
   }
+  return records;
+}
 
-  const report = {
-    id: `SD-${String(reportSequence).padStart(4, "0")}`,
-    category: payload.category,
-    severity: payload.severity,
-    status: "Pending",
-    coordinates: payload.coordinates,
-    locationLabel: `Pinned location · ${payload.coordinates.lat.toFixed(5)}, ${payload.coordinates.lng.toFixed(5)}`,
-    description: payload.description,
-    imageName: payload.image?.name ?? "Uploaded image",
-    submittedAt: new Date().toISOString(),
-  };
+export async function authorityAction(reportId, action, body) {
+  const record = await apiRequest(`/api/workflow/reports/${reportId}/${action}`, { method: "POST", headers: { "x-smartdump-role": "authority", "x-smartdump-actor": "dev-authority-001" }, body: body ? JSON.stringify(body) : undefined });
+  return record;
+}
 
-  reportSequence += 1;
-  submittedReports = [report, ...submittedReports];
-  return report;
+export async function citizenAction(reportId, action, body) {
+  const record = await apiRequest(`/api/workflow/reports/${reportId}/${action}`, { method: "POST", headers: { "x-smartdump-role": "citizen", "x-smartdump-actor": "citizen-session" }, body: body ? JSON.stringify(body) : undefined });
+  return record;
 }

@@ -53,6 +53,7 @@ export default function AuthorityPage() {
             <a href="#map"><MapPinned size={16} /> Live map</a>
             <a href="#sources"><Layers3 size={16} /> Data sources</a>
             <a href="/authority/verification"><ShieldCheck size={16} /> Verify authorities</a>
+            <a href="/authority/work"><ClipboardList size={16} /> Manage cleanup work</a>
           </nav>
           <div className="authority-sidebar__footer"><span className="authority-status-dot" /> Demo operations view<br /><small>Jurisdiction sync pending backend connection</small></div>
         </aside>

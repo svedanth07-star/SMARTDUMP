@@ -4,6 +4,7 @@ import AppShell from "./components/AppShell";
 import ConfirmationPage from "./pages/ConfirmationPage";
 import AuthorityPage from "./pages/AuthorityPage";
 import AuthorityVerificationPage from "./pages/AuthorityVerificationPage";
+import AuthorityWorkPage from "./pages/AuthorityWorkPage";
 import HomePage from "./pages/HomePage";
 import ReportPage from "./pages/ReportPage";
 import ReportsPage from "./pages/ReportsPage";
@@ -18,6 +19,7 @@ export default function App() {
         <Route path="/reports" element={<ReportsPage />} />
         <Route path="/authority" element={<AuthorityPage />} />
         <Route path="/authority/verification" element={<AuthorityVerificationPage />} />
+        <Route path="/authority/work" element={<AuthorityWorkPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </AppShell>
