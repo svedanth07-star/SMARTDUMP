@@ -28,6 +28,7 @@ export default function AppShell({ children }) {
           <nav className={open ? "site-nav site-nav--open" : "site-nav"} aria-label="Primary navigation">
             <NavLink className={navLinkClass} onClick={closeMenu} to="/">Home</NavLink>
             <NavLink className={navLinkClass} onClick={closeMenu} to="/reports">Reports</NavLink>
+            <NavLink className={navLinkClass} onClick={closeMenu} to="/authority">Authority</NavLink>
             <NavLink className="nav-report-link" onClick={closeMenu} to="/report">Report garbage</NavLink>
           </nav>
         </div>
