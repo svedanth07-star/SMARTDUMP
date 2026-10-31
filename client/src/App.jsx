@@ -1,0 +1,21 @@
+/* Civic Fieldbook reminder: use clear routes, calm civic authority, and explicit escape paths. */
+import { Navigate, Route, Routes } from "react-router-dom";
+import AppShell from "./components/AppShell";
+import ConfirmationPage from "./pages/ConfirmationPage";
+import HomePage from "./pages/HomePage";
+import ReportPage from "./pages/ReportPage";
+import ReportsPage from "./pages/ReportsPage";
+
+export default function App() {
+  return (
+    <AppShell>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/report" element={<ReportPage />} />
+        <Route path="/confirmation" element={<ConfirmationPage />} />
+        <Route path="/reports" element={<ReportsPage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </AppShell>
+  );
+}

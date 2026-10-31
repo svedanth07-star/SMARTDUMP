@@ -12,3 +12,8 @@
 - [x] Run the frontend and test the specified reporting flow, validation errors, and mobile layout.
 - [ ] Verify that only `frontend/` is changed and no secrets or non-frontend changes are staged.
 - [ ] Commit the frontend-only implementation to the existing `frontend` branch without merging to `main`.
+- [x] Inspect the restored frontend source and current dev-server diagnostics.
+- [x] Reproduce the reported preview error and identify the root cause.
+- [x] Apply the smallest fix on the frontend branch/project only.
+- [x] Run a production build and verify the preview URL.
+- [ ] Save a checkpoint and share the working website URL.
