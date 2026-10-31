@@ -3,6 +3,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import AppShell from "./components/AppShell";
 import ConfirmationPage from "./pages/ConfirmationPage";
 import AuthorityPage from "./pages/AuthorityPage";
+import AuthorityVerificationPage from "./pages/AuthorityVerificationPage";
 import HomePage from "./pages/HomePage";
 import ReportPage from "./pages/ReportPage";
 import ReportsPage from "./pages/ReportsPage";
@@ -16,6 +17,7 @@ export default function App() {
         <Route path="/confirmation" element={<ConfirmationPage />} />
         <Route path="/reports" element={<ReportsPage />} />
         <Route path="/authority" element={<AuthorityPage />} />
+        <Route path="/authority/verification" element={<AuthorityVerificationPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </AppShell>
