@@ -1,9 +1,9 @@
 /* Civic Fieldbook reminder: explain public value first, then make the reporting action unmistakable. */
-import { ArrowRight, Camera, ClipboardCheck, MapPinned, ShieldCheck } from "lucide-react";
+import { ArrowRight, ClipboardCheck, ImagePlus, MapPinned, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const steps = [
-  { number: "01", title: "Capture the concern", copy: "Add a clear photo and a short description of what needs attention.", icon: Camera },
+  { number: "01", title: "Add the evidence", copy: "Choose a clear photo from your device and add a short description of what needs attention.", icon: ImagePlus },
   { number: "02", title: "Pin the location", copy: "Use your device location, then place the marker exactly where it belongs.", icon: MapPinned },
   { number: "03", title: "Create a usable case", copy: "Your report is recorded with a reference number and routed for follow-up.", icon: ClipboardCheck },
 ];
@@ -22,7 +22,7 @@ export default function HomePage() {
               SmartDump helps residents document waste concerns with a photo, an exact location, and the details that make follow-up easier.
             </p>
             <div className="hero-actions">
-              <Link className="button button--signal" to="/report"><Camera size={18} /> Report garbage</Link>
+              <Link className="button button--signal" to="/report"><ImagePlus size={18} /> Report garbage</Link>
               <Link className="button button--outline" to="/reports">View reports <ArrowRight size={17} /></Link>
             </div>
             <p className="hero__note"><ShieldCheck size={17} /> A public report begins with a photo, a place, and a clear record.</p>

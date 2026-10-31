@@ -99,14 +99,13 @@ h1 { max-width: 650px; margin-bottom: 1.4rem; color: #122a36; font-size: clamp(3
 .image-preview { position: relative; min-height: 210px; overflow: hidden; background: #dfe6da; }
 .image-preview img { width: 100%; height: 210px; object-fit: cover; display: block; }
 .image-preview__empty { display: grid; place-items: center; min-height: 210px; padding: 1rem; color: #5e716e; text-align: center; font-size: .75rem; line-height: 1.5; }
-.camera-control { display: inline-flex; align-items: center; gap: .45rem; margin-top: 1rem; color: #193e4b; font-size: .78rem; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-.camera-control input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .field-error, .inline-error { margin: .65rem 0 0; color: #b83820; font-size: .76rem; font-weight: 700; line-height: 1.45; }
-.coordinates-row { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin-bottom: 1rem; padding: .75rem .85rem; border-left: 3px solid #e7552c; background: #f0eee6; color: #1e414b; font-size: .8rem; font-weight: 800; }
+.coordinates-row { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin-bottom: 1rem; padding: .85rem .95rem; border: 1px solid rgba(18,42,54,.12); border-left: 3px solid #82928a; background: #f0eee6; color: #1e414b; font-size: .8rem; font-weight: 800; transition: border-color 180ms ease, background-color 180ms ease; }
+.coordinates-row--confirmed { border-left-color: #e7552c; background: #edf2eb; }
 .coordinate-note { margin-left: auto; color: #64726e; font-size: .67rem; font-weight: 600; }
-.map-frame { position: relative; min-height: 385px; border: 1px solid #81918c; overflow: hidden; }
+.map-frame { position: relative; min-height: 385px; border: 1px solid #81918c; background: #dfe6da; overflow: hidden; box-shadow: inset 0 0 0 5px rgba(255,253,248,.38); }
 .report-map { width: 100%; height: 385px; }
-.map-instruction { position: absolute; z-index: 500; bottom: .8rem; left: .8rem; padding: .45rem .65rem; background: rgba(18,42,54,.93); color: #fffaf3; font-size: .67rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; pointer-events: none; }
+.map-instruction { position: absolute; z-index: 500; bottom: .9rem; left: .9rem; padding: .55rem .75rem; border: 1px solid rgba(255,255,255,.16); border-radius: 3px; background: rgba(18,42,54,.94); color: #fffaf3; font-size: .67rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; pointer-events: none; box-shadow: 0 5px 14px rgba(18,42,54,.18); }
 .smartdump-marker-shell { background: transparent; border: 0; }
 .smartdump-marker { display: grid; place-items: center; width: 32px; height: 32px; border: 4px solid #fffaf3; border-radius: 50% 50% 50% 0; background: #e7552c; box-shadow: 0 3px 8px rgba(18,42,54,.32); transform: rotate(-45deg); }
 .smartdump-marker span { width: 8px; height: 8px; border-radius: 50%; background: #122a36; }

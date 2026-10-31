@@ -1,5 +1,5 @@
 /* Civic Fieldbook reminder: each field is evidence. Keep validation local, useful, and easy to recover from. */
-import { AlertCircle, Camera, ImagePlus, LoaderCircle, Sparkles } from "lucide-react";
+import { AlertCircle, ImagePlus, LoaderCircle, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import MapPicker from "../components/MapPicker";
@@ -129,7 +129,7 @@ export default function ReportPage() {
             <section className="form-section" aria-labelledby="evidence-title">
               <p className="eyebrow">01 · Evidence</p>
               <h2 id="evidence-title">Add a clear photo</h2>
-              <p className="form-intro">Photograph the concern in good light when it is safe to do so. JPG, PNG and WEBP files up to 8 MB are accepted.</p>
+              <p className="form-intro">Choose a clear photo from your device. JPG, PNG and WEBP files up to 8 MB are accepted.</p>
               <div className="upload-grid">
                 <label className="upload-area">
                   <input accept="image/jpeg,image/png,image/webp" onChange={handleImageChange} type="file" />
@@ -141,10 +141,6 @@ export default function ReportPage() {
                   {imagePreview ? <img src={imagePreview} alt="Selected waste report preview" /> : <div className="image-preview__empty">Your selected photo will appear here.</div>}
                 </div>
               </div>
-              <label className="camera-control">
-                <Camera size={16} /> Take a photo on this device
-                <input accept="image/jpeg,image/png,image/webp" capture="environment" onChange={handleImageChange} type="file" />
-              </label>
               {errors.image ? <p className="field-error" role="alert">{errors.image}</p> : null}
             </section>
 
