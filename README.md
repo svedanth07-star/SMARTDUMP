@@ -165,8 +165,9 @@ The project explores how technology can improve civic participation, municipal c
 
 ---
 
-#
+📸 Screenshots
+<img width="1686" height="933" alt="faf027f2-b119-4e35-a9c5-64f786f5b259" src="https://github.com/user-attachments/assets/5dcb794a-0a98-4e66-b5b0-f44c73ec2267" />
+<img width="1065" height="1476" alt="5581d8b9-5f62-4c34-b151-f4e25e58058b" src="https://github.com/user-attachments/assets/1efca900-46e0-40e1-a6fa-8a57a3058273" />
+<img width="1801" height="873" alt="811c66a0-6c1a-4ec5-b43c-30026af49c9e" src="https://github.com/user-attachments/assets/ed39cfc4-79d1-4d29-8c4d-d12ce327d67e" />
+<img width="1628" height="966" alt="e8b26eef-3e38-462e-b06f-e52a53d41797" src="https://github.com/user-attachments/assets/a9be35e4-0331-4e30-8ecb-bb3333c51cfe" />
 
-## 📄 License
-
-See the repository's LICENSE file for licensing information. A license file must be added before redistribution under an explicit open-source license.
